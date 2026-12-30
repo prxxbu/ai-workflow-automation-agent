@@ -120,3 +120,28 @@ def test_llm_missing_tool_call_fails_closed(tmp_path):
             assert api.post("/api/agent/run", json={"case_id": "EXP-1001", "prepare": True}).status_code == 503
             assert api.get("/api/proposals").json() == []
             assert api.get("/api/tasks").json() == []
+
+
+def test_audit_records_unique_state_changes_and_survives_restart(tmp_path):
+    database = tmp_path / "agent.db"
+    with TestClient(create_app(database)) as api:
+        body = {"case_id": "EXP-1001", "prepare": True}
+        proposal = api.post("/api/agent/run", json=body).json()["proposal"]
+        api.post("/api/agent/run", json=body)
+        path = f"/api/proposals/{proposal['id']}/decision"
+        api.post(path, json={"decision": "approve"})
+        api.post(path, json={"decision": "approve"})
+        assert api.post(path, json={"decision": "reject"}).status_code == 409
+        events = api.get("/api/audit").json()
+        assert [event["event"] for event in events] == ["approved", "prepared"]
+        assert all(event["proposal_id"] == proposal["id"] for event in events)
+        assert len(api.get("/api/audit?limit=1").json()) == 1
+        assert api.get("/api/audit?limit=201").status_code == 422
+        rejected = api.post("/api/agent/run", json={
+            "case_id": "EXP-1002", "prepare": True
+        }).json()["proposal"]
+        api.post(f"/api/proposals/{rejected['id']}/decision", json={"decision": "reject"})
+    with TestClient(create_app(database)) as api:
+        assert [event["event"] for event in api.get("/api/audit").json()] == [
+            "rejected", "prepared", "approved", "prepared"]
+        assert len(api.get("/api/tasks").json()) == 1
