@@ -1,0 +1,11 @@
+{
+  "version": "demo-v1",
+  "currency": "SGD",
+  "expense_review_threshold_cents": 50000,
+  "expense_requires_receipt": true,
+  "service_routing": {
+    "equipment": "route_it_support",
+    "access": "route_identity_review",
+    "outage": "route_incident_team"
+  }
+}

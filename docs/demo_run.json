@@ -1,0 +1,133 @@
+{
+  "mode": "demo",
+  "data": "synthetic",
+  "policy_checks": [
+    {
+      "case_id": "EXP-1001",
+      "policy_version": "demo-v1",
+      "action": "route_manager_review",
+      "reason": "Receipt is present and amount is below the finance-review threshold.",
+      "requires_human_approval": true
+    },
+    {
+      "case_id": "EXP-1002",
+      "policy_version": "demo-v1",
+      "action": "request_receipt",
+      "reason": "A supporting receipt is required before review.",
+      "requires_human_approval": true
+    },
+    {
+      "case_id": "EXP-1003",
+      "policy_version": "demo-v1",
+      "action": "route_finance_review",
+      "reason": "Expense meets the SGD 500 finance-review threshold.",
+      "requires_human_approval": true
+    },
+    {
+      "case_id": "SR-2001",
+      "policy_version": "demo-v1",
+      "action": "route_it_support",
+      "reason": "Equipment issues should be reviewed by IT support.",
+      "requires_human_approval": true
+    },
+    {
+      "case_id": "SR-2002",
+      "policy_version": "demo-v1",
+      "action": "route_identity_review",
+      "reason": "Access requests must be reviewed by the identity and access team.",
+      "requires_human_approval": true
+    },
+    {
+      "case_id": "SR-2003",
+      "policy_version": "demo-v1",
+      "action": "route_incident_team",
+      "reason": "Service outages should be routed to the incident response team.",
+      "requires_human_approval": true
+    }
+  ],
+  "agent_run": {
+    "mode": "demo",
+    "case": {
+      "case_id": "EXP-1003",
+      "kind": "expense",
+      "requester": "EMP-103",
+      "description": "Conference registration",
+      "amount_cents": 78000,
+      "currency": "SGD",
+      "has_receipt": true
+    },
+    "recommendation": {
+      "case_id": "EXP-1003",
+      "policy_version": "demo-v1",
+      "action": "route_finance_review",
+      "reason": "Expense meets the SGD 500 finance-review threshold.",
+      "requires_human_approval": true
+    },
+    "proposal": {
+      "id": "be5740c38dea4cdab5670a9c67e3c349",
+      "case_id": "EXP-1003",
+      "action": "route_finance_review",
+      "reason": "Expense meets the SGD 500 finance-review threshold.",
+      "policy_version": "demo-v1",
+      "status": "pending",
+      "created_at": "2026-12-30 16:11:42"
+    },
+    "trace": [
+      {
+        "tool": "get_request",
+        "result": {
+          "case_id": "EXP-1003",
+          "kind": "expense",
+          "requester": "EMP-103",
+          "description": "Conference registration",
+          "amount_cents": 78000,
+          "currency": "SGD",
+          "has_receipt": true
+        }
+      },
+      {
+        "tool": "evaluate_policy",
+        "result": {
+          "case_id": "EXP-1003",
+          "policy_version": "demo-v1",
+          "action": "route_finance_review",
+          "reason": "Expense meets the SGD 500 finance-review threshold.",
+          "requires_human_approval": true
+        }
+      },
+      {
+        "tool": "prepare_action",
+        "result": {
+          "draft": {
+            "case_id": "EXP-1003",
+            "policy_version": "demo-v1",
+            "action": "route_finance_review",
+            "reason": "Expense meets the SGD 500 finance-review threshold.",
+            "requires_human_approval": true
+          },
+          "state": "awaiting_human_approval"
+        }
+      }
+    ],
+    "model_summary": null
+  },
+  "approval_result": {
+    "proposal": {
+      "id": "be5740c38dea4cdab5670a9c67e3c349",
+      "case_id": "EXP-1003",
+      "action": "route_finance_review",
+      "reason": "Expense meets the SGD 500 finance-review threshold.",
+      "policy_version": "demo-v1",
+      "status": "approved",
+      "created_at": "2026-12-30 16:11:42"
+    },
+    "task": {
+      "id": "cf937eaadc4747eaac6b61c011ce4fe8",
+      "proposal_id": "be5740c38dea4cdab5670a9c67e3c349",
+      "case_id": "EXP-1003",
+      "action": "route_finance_review",
+      "created_at": "2026-12-30 16:11:42"
+    }
+  },
+  "task_count": 1
+}

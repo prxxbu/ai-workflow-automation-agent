@@ -1,0 +1,8 @@
+[
+  {"case_id":"EXP-1001","kind":"expense","requester":"EMP-101","description":"Team lunch reimbursement","amount_cents":8500,"currency":"SGD","has_receipt":true},
+  {"case_id":"EXP-1002","kind":"expense","requester":"EMP-102","description":"Taxi reimbursement without receipt","amount_cents":6500,"currency":"SGD","has_receipt":false},
+  {"case_id":"EXP-1003","kind":"expense","requester":"EMP-103","description":"Conference registration","amount_cents":78000,"currency":"SGD","has_receipt":true},
+  {"case_id":"SR-2001","kind":"service","requester":"EMP-104","description":"Laptop keyboard needs replacement","category":"equipment","priority":"normal"},
+  {"case_id":"SR-2002","kind":"service","requester":"EMP-105","description":"Request access to a reporting dashboard","category":"access","priority":"normal"},
+  {"case_id":"SR-2003","kind":"service","requester":"EMP-106","description":"Business reporting system unavailable","category":"outage","priority":"urgent"}
+]

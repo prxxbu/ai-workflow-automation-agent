@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Workflow Automation Agent</title>
+<link rel="stylesheet" href="/static/style.css"><script defer src="/static/app.js"></script>
+</head>
+<body>
+<header><a class="brand" href="/"><span class="mark">W</span><span>Workflow Agent</span></a><div class="head-links"><span id="mode" role="status">Connecting…</span><a href="/docs">API docs ↗</a></div></header>
+<main>
+<section class="intro"><div><h1>Workflow automation</h1><p>Review business requests, prepare a next step and approve simulated tasks.</p></div><span class="sandbox">Synthetic demo workspace</span></section>
+<section class="metrics" aria-label="Workflow counts">
+<div><span>Sample requests</span><strong id="case-count">–</strong></div>
+<div><span>Awaiting approval</span><strong id="pending-count">–</strong></div>
+<div><span>Tasks created</span><strong id="task-count">–</strong></div>
+</section>
+<div class="layout">
+<section class="panel cases"><div class="panel-head"><h2>Incoming requests</h2><p>Select a case to review.</p></div><div id="case-list" aria-label="Requests"></div></section>
+<section class="panel workflow"><div class="panel-head"><h2>Agent workspace</h2><p>Analyze a request using policy-backed tools.</p></div>
+<div class="workspace">
+<div id="selected" class="selection"><p>Select any request to begin.</p></div>
+<form id="run-form"><label for="instruction">Instruction</label><textarea id="instruction" maxlength="1200" rows="3" required>Review this request and propose the next workflow step.</textarea><div class="actions"><button id="review" type="button" class="secondary" disabled>Review only</button><button id="prepare" type="submit" disabled>Analyze &amp; prepare →</button></div></form>
+<div id="result" aria-live="polite"></div>
+</div></section>
+<section class="panel queue"><div class="panel-head"><h2>Approval queue</h2><p>Only an explicit approval creates a simulated task.</p></div><div id="queue-list"></div><div class="section-line"></div><div class="panel-head"><h2>Created tasks</h2></div><div id="task-list"></div></section>
+</div>
+<p class="footer">Local prototype. No real payments, access changes, emails or external workflow actions are performed.</p>
+</main>
+</body>
+</html>
