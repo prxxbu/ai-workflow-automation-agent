@@ -142,7 +142,7 @@ The local database is created in `runtime/workflow.sqlite3` and excluded from Gi
 python -m pytest -q
 ```
 
-**13 tests passed locally**, including all six policy outcomes, tool order and selected-case restrictions, review-only mode, idempotent approval, rejected proposals, input validation, successful native tool-call sequencing and failed model calls. FastAPI serves the HTML/CSS/JavaScript assets; the JavaScript also passes a syntax check.
+**14 tests passed locally**, including all six policy outcomes, tool order and selected-case restrictions, review-only mode, idempotent approval, rejected proposals, input validation, successful native tool-call sequencing and failed model calls. FastAPI serves the HTML/CSS/JavaScript assets; the JavaScript also passes a syntax check.
 
 The native Ollama HTTP interface is tested using mocked model responses. A real local LLM was not available in the development environment, so live model performance and end-to-end LLM behavior still need validation. The browser interface was not visually tested in a live browser. GitHub Actions runs the automated suite on pushes and pull requests.
 
@@ -178,3 +178,15 @@ The demo demonstrates how an agent can select tools while deterministic applicat
 - [Qwen3 model](https://ollama.com/library/qwen3:4b)
 - [FastAPI](https://fastapi.tiangolo.com/)
 - [SQLite](https://sqlite.org/)
+
+### Inspect the approval audit trail
+
+`GET /api/audit?limit=100` returns the most recent transactional events in
+descending sequence order (maximum 200). Each event records its proposal ID,
+event type and UTC database timestamp. Creating or deciding a proposal writes
+the event in the same database transaction as the state change. Repeating a
+previous approval or preparation does not duplicate the event.
+
+The table is created automatically for existing databases; events are only
+recorded for transitions after this feature is installed. This local demo
+does not identify approvers or provide tamper-resistant audit storage.
