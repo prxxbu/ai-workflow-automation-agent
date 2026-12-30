@@ -4,7 +4,7 @@ import os
 from pathlib import Path
 from urllib.parse import urlparse
 
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 import httpx
@@ -82,6 +82,10 @@ def create_app(store_path: Path | None = None, model: OllamaAgent | None = None)
             raise HTTPException(status_code=404, detail="Proposal not found") from None
         except ValueError:
             raise HTTPException(status_code=409, detail="Conflicting final decision") from None
+
+    @api.get("/api/audit")
+    def audit(request: Request, limit: int = Query(default=100, ge=1, le=200)):
+        return request.app.state.agent.store.list_audit_events(limit)
 
     @api.get("/api/tasks")
     def tasks(request: Request):
